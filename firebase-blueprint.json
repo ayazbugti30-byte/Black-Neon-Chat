@@ -1,0 +1,290 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private full user profile including PII (email, dob) and moderation status.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "name": { "type": "string", "description": "Display full name" },
+        "username": { "type": "string", "description": "Unique lowercase @username" },
+        "email": { "type": "string", "description": "Verified Google email address" },
+        "dob": { "type": "string", "description": "Date of birth in YYYY-MM-DD format" },
+        "bio": { "type": "string", "description": "Short user bio" },
+        "photoURL": { "type": "string", "description": "Profile avatar URL or compressed data URI" },
+        "bannerURL": { "type": "string", "description": "Profile banner URL or compressed data URI" },
+        "isVerified": { "type": "boolean", "description": "Blue verified badge status" },
+        "isBanned": { "type": "boolean", "description": "Account ban status" },
+        "banReason": { "type": "string", "description": "Reason for account ban" },
+        "profileViews": { "type": "integer", "description": "Number of profile views" },
+        "isOnline": { "type": "boolean", "description": "Online presence flag" },
+        "isBusy": { "type": "boolean", "description": "Busy status skips automatic voice playback" },
+        "blockedUids": { "type": "array", "description": "UIDs blocked by this user" },
+        "preferredTranslationLang": { "type": "string", "enum": ["Urdu", "English"], "description": "Default target language for voice and message translation" },
+        "lastSeenPrivacy": { "type": "string", "enum": ["everyone", "contacts", "nobody"], "description": "Who can see online status and last seen" },
+        "profilePhotoPrivacy": { "type": "string", "enum": ["everyone", "contacts", "nobody"], "description": "Who can see profile picture and banner" },
+        "aboutPrivacy": { "type": "string", "enum": ["everyone", "contacts", "nobody"], "description": "Who can see bio/about and username details" },
+        "readReceiptsEnabled": { "type": "boolean", "description": "Whether read receipts are sent and shown" },
+        "lastSeen": { "type": "string", "format": "date-time", "description": "Last seen server timestamp" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Account creation server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last profile update server timestamp" }
+      },
+      "required": ["uid", "name", "username", "email", "dob", "bio", "photoURL", "bannerURL", "isVerified", "isBanned", "banReason", "profileViews", "isOnline", "lastSeen", "createdAt", "updatedAt"]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Public chat directory profile excluding private PII (email, dob, banReason).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "username": { "type": "string" },
+        "bio": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "bannerURL": { "type": "string" },
+        "isVerified": { "type": "boolean" },
+        "isBanned": { "type": "boolean" },
+        "isOwnerAccount": { "type": "boolean" },
+        "profileViews": { "type": "integer" },
+        "isOnline": { "type": "boolean" },
+        "isBusy": { "type": "boolean" },
+        "discoverable": { "type": "boolean" },
+        "lastSeenPrivacy": { "type": "string", "enum": ["everyone", "contacts", "nobody"] },
+        "profilePhotoPrivacy": { "type": "string", "enum": ["everyone", "contacts", "nobody"] },
+        "aboutPrivacy": { "type": "string", "enum": ["everyone", "contacts", "nobody"] },
+        "readReceiptsEnabled": { "type": "boolean" },
+        "lastSeen": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "username", "bio", "photoURL", "bannerURL", "isVerified", "isBanned", "isOwnerAccount", "profileViews", "isOnline", "discoverable", "lastSeen", "createdAt", "updatedAt"]
+    },
+    "UsernameClaim": {
+      "title": "UsernameClaim",
+      "description": "Unique @username reservation record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "username": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "createdAt"]
+    },
+    "ChatThread": {
+      "title": "ChatThread",
+      "description": "Real-time 1-on-1 chat metadata.",
+      "type": "object",
+      "properties": {
+        "participantUids": { "type": "array" },
+        "participantNames": { "type": "object" },
+        "participantUsernames": { "type": "object" },
+        "participantPhotos": { "type": "object" },
+        "participantVerified": { "type": "object" },
+        "lastMessage": { "type": "string" },
+        "lastMessageSenderId": { "type": "string" },
+        "lastMessageType": { "type": "string", "enum": ["text", "image", "audio", "call", ""] },
+        "lastMessageRead": { "type": "boolean" },
+        "lastMessageNonce": { "type": "string" },
+        "archivedBy": { "type": "array" },
+        "archivedNonce": { "type": "object" },
+        "pinnedMessageId": { "type": "string" },
+        "pinnedMessageText": { "type": "string" },
+        "pinnedBy": { "type": "string" },
+        "blockedBy": { "type": "array" },
+        "lastDeletedNotice": { "type": "string" },
+        "lastDeletedNonce": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["participantUids", "participantNames", "participantUsernames", "participantPhotos", "participantVerified", "lastMessage", "lastMessageSenderId", "lastMessageType", "lastMessageRead", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual message inside a chat thread.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "text": { "type": "string" },
+        "type": { "type": "string", "enum": ["text", "image", "audio", "call"] },
+        "mediaUrl": { "type": "string" },
+        "readBy": { "type": "array" },
+        "oneSeen": { "type": "boolean" },
+        "oneSeenConsumedBy": { "type": "array" },
+        "reactions": { "type": "object" },
+        "starredBy": { "type": "array" },
+        "replyToMessageId": { "type": "string" },
+        "replyToText": { "type": "string" },
+        "replyToSenderName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "participantUids", "text", "type", "readBy", "createdAt"]
+    },
+    "SecurityNotification": {
+      "title": "SecurityNotification",
+      "description": "Account security alert log entry owned by a user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "title": { "type": "string" },
+        "detail": { "type": "string" },
+        "category": { "type": "string", "enum": ["login", "password", "passkey", "username", "alert"] },
+        "deviceInfo": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "title", "detail", "category", "deviceInfo", "createdAt"]
+    },
+    "AccountSecurity": {
+      "title": "AccountSecurity",
+      "description": "Owner-only security state for passkeys and hashed login password.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "passwordSalt": { "type": "string" },
+        "passwordHash": { "type": "string" },
+        "hasPassword": { "type": "boolean" },
+        "passkeysEnabled": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "hasPassword", "passkeysEnabled", "updatedAt"]
+    },
+    "StatusUpdate": {
+      "title": "StatusUpdate",
+      "description": "Public real-time story/status update post with photo/video, trim/crop metadata, text overlay, views, and reactions.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorUsername": { "type": "string" },
+        "authorPhoto": { "type": "string" },
+        "authorVerified": { "type": "boolean" },
+        "caption": { "type": "string" },
+        "mediaUrl": { "type": "string" },
+        "mediaType": { "type": "string", "enum": ["none", "image", "video"] },
+        "thumbnailUrl": { "type": "string" },
+        "overlayText": { "type": "string" },
+        "overlayFont": { "type": "string" },
+        "overlayColor": { "type": "string" },
+        "overlayBg": { "type": "boolean" },
+        "trimStartMs": { "type": "integer" },
+        "trimEndMs": { "type": "integer" },
+        "durationMs": { "type": "integer" },
+        "isMuted": { "type": "boolean" },
+        "viewedBy": { "type": "array" },
+        "viewsCount": { "type": "integer" },
+        "reactions": { "type": "object" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "authorUsername", "authorPhoto", "authorVerified", "caption", "visibility", "createdAt"]
+    },
+    "StoryReply": {
+      "title": "StoryReply",
+      "description": "Real-time reply or reaction note posted to a user story.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderUsername": { "type": "string" },
+        "senderPhoto": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "senderName", "senderUsername", "senderPhoto", "text", "createdAt"]
+    },
+    "ModerationAlert": {
+      "title": "ModerationAlert",
+      "description": "User report or moderation queue item reviewed by ayazbugti100@gmail.com.",
+      "type": "object",
+      "properties": {
+        "reporterUid": { "type": "string" },
+        "reporterName": { "type": "string" },
+        "targetUid": { "type": "string" },
+        "targetName": { "type": "string" },
+        "targetUsername": { "type": "string" },
+        "reason": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "resolved", "dismissed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterUid", "reporterName", "targetUid", "targetName", "targetUsername", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "CallSession": {
+      "title": "CallSession",
+      "description": "Real-time voice call signaling document between two participants.",
+      "type": "object",
+      "properties": {
+        "callerUid": { "type": "string" },
+        "calleeUid": { "type": "string" },
+        "callerName": { "type": "string" },
+        "calleeName": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "status": { "type": "string", "enum": ["ringing", "active", "ended", "declined"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["callerUid", "calleeUid", "callerName", "calleeName", "participantUids", "status", "createdAt", "updatedAt"]
+    },
+    "UserBlock": {
+      "title": "UserBlock",
+      "description": "Real-time directional block record synced between blocker and blocked user.",
+      "type": "object",
+      "properties": {
+        "blockerUid": { "type": "string" },
+        "blockedUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["blockerUid", "blockedUid", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Private user account records readable by owner of record and moderator admin."
+    },
+    "/users/{uid}/security_notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/SecurityNotification" },
+      "description": "Chronological account security alert notifications."
+    },
+    "/users/{uid}/account_security/{docId}": {
+      "schema": { "$ref": "#/entities/AccountSecurity" },
+      "description": "Owner-only security state for passkeys and hashed login password."
+    },
+    "/public_profiles/{uid}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Public chat directory profiles without private PII."
+    },
+    "/usernames/{username}": {
+      "schema": { "$ref": "#/entities/UsernameClaim" },
+      "description": "Global unique @username lock collection."
+    },
+    "/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/ChatThread" },
+      "description": "1-on-1 chat threads scoped by participantUids."
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Real-time chat messages with denormalized participantUids."
+    },
+    "/updates/{updateId}": {
+      "schema": { "$ref": "#/entities/StatusUpdate" },
+      "description": "Public stories and status updates feed with real-time view tracking."
+    },
+    "/updates/{updateId}/replies/{replyId}": {
+      "schema": { "$ref": "#/entities/StoryReply" },
+      "description": "Real-time replies on stories."
+    },
+    "/moderation_alerts/{alertId}": {
+      "schema": { "$ref": "#/entities/ModerationAlert" },
+      "description": "Moderation alert queue locked to owner ayazbugti100@gmail.com."
+    },
+    "/calls/{callId}": {
+      "schema": { "$ref": "#/entities/CallSession" },
+      "description": "Real-time voice call sessions scoped to participants."
+    },
+    "/user_blocks/{blockId}": {
+      "schema": { "$ref": "#/entities/UserBlock" },
+      "description": "Real-time directional user block records for instant message and call enforcement."
+    }
+  }
+}

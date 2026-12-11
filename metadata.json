@@ -1,0 +1,6 @@
+{
+  "name": "नियोन चैट",
+  "description": "Real-time Android chat app in a black-and-white theme with Google Sign-In, unique usernames, verified badges, and owner moderation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
